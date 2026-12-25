@@ -1,0 +1,11 @@
+[theme]
+base = "light"
+primaryColor = "#16181D"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F3F5"
+textColor = "#16181D"
+linkColor = "#16181D"
+borderColor = "#16181D"
+baseRadius = "none"
+font = "'Libre Franklin':https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap"
+headingFont = "'Libre Franklin':https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;700;800&display=swap"

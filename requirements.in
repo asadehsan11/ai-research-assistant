@@ -1,0 +1,7 @@
+# Direct dependencies. requirements.txt is the full lock built from this file:
+# uv pip compile requirements.in --universal --python-version 3.12 -o requirements.txt
+crewai[google-genai]==1.15.54
+ddgs==9.16.1
+httpx
+python-dotenv
+streamlit==1.69.0

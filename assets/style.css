@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&display=swap");
+
+:root {
+    --ink: #16181D;
+    --soft: #565B66;
+    --rule: #C9CDD4;
+    --marker: #FFE534;
+}
+#MainMenu, footer, header {visibility: hidden;}
+.block-container {padding-top: 2rem; max-width: 800px;}
+
+/* Top bar: name on the left, pages on the right, one heavy rule below */
+.st-key-topbar {border-bottom: 3px solid var(--ink); padding-bottom: .5rem; margin-bottom: 2rem;}
+.brand {font-weight: 800; font-size: 1.05rem; color: var(--ink);}
+.st-key-topbar [data-testid="stMarkdownContainer"] {margin-bottom: 0;}
+.st-key-topbar > :first-child {margin-right: auto;}
+.st-key-topbar a {border-radius: 0; padding: .1rem .5rem;}
+.st-key-topbar a:hover {background: #F2F3F5;}
+.st-key-nav_current a, .st-key-nav_current a:hover {background: var(--marker);}
+
+.intro h1 {font-size: 2.6rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; padding: 0 0 .6rem;}
+.intro p {color: var(--soft); font-size: 1.05rem; max-width: 34rem; margin: 0 0 2rem;}
+
+/* Topic form */
+div[data-testid="stForm"] {border: 0; padding: 0;}
+div[data-testid="stTextInputRootElement"] {border: 2px solid var(--ink); background: #FFF; height: 3.2rem;}
+div[data-testid="stTextInputRootElement"] input {font-size: 1.1rem; background: #FFF;}
+.stFormSubmitButton > button {background: var(--ink); border: 2px solid var(--ink); padding: .6rem 1.4rem;}
+.stFormSubmitButton > button p {color: #FFF; font-weight: 700;}
+.stFormSubmitButton > button:hover {background: var(--marker);}
+.stFormSubmitButton > button:hover p {color: var(--ink);}
+button:focus-visible, a:focus-visible {outline: 3px solid var(--ink) !important; outline-offset: 2px;}
+
+/* Example topics read as a plain list of links */
+.st-key-examples {gap: 0; border-left: 1px solid var(--rule); padding-left: 1rem;}
+.st-key-examples p {text-align: left;}
+.st-key-examples button p {text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px;}
+.st-key-examples button:hover p {background: var(--marker); color: var(--ink);}
+.label {color: var(--soft); font-size: .92rem; margin-bottom: 1.2rem;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: var(--soft); opacity: 1;}
+
+/* Reports: set for reading, with citations marked like highlighter pen */
+[class*="st-key-report_"] {border-top: 1px solid var(--rule); padding-top: 1.5rem;}
+[class*="st-key-report_"] .stMarkdown p, [class*="st-key-report_"] .stMarkdown li {
+    font-family: "Literata", Georgia, serif; font-size: 1.06rem; line-height: 1.7;
+}
+[class*="st-key-report_"] h1 {font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15;}
+[class*="st-key-report_"] h2 {font-size: 1.35rem; font-weight: 800; padding-top: 1.6rem;}
+[class*="st-key-report_"] h3 {font-size: 1.08rem; font-weight: 700;}
+[class*="st-key-report_"] p a, [class*="st-key-report_"] ul a {
+    background: var(--marker); text-decoration: none; padding: 0 .12em;
+    font-family: "Libre Franklin", sans-serif; font-size: .82em; font-weight: 500;
+}
+[class*="st-key-report_"] p a:hover, [class*="st-key-report_"] ul a:hover {background: var(--ink); color: #FFF !important;}
+[class*="st-key-report_"] ol a {text-decoration: underline; text-underline-offset: 3px;}
+
+.footer {border-top: 1px solid var(--rule); color: var(--soft); margin-top: 3rem; padding-top: .8rem; font-size: .88rem;}
+.footer a {color: var(--ink);}
+
+@media (max-width: 640px) {
+    .st-key-topbar > :first-child {flex-basis: 100%;}
+    .st-key-topbar {row-gap: .4rem;}
+    .intro h1 {font-size: 2.1rem;}
+}
