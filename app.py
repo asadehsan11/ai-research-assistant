@@ -10,7 +10,7 @@ from src.db import get_history
 from src.errors import MissingKeyError
 from src.llm import get_api_key
 from src.service import research_and_log
-from src.visitor import get_visitor_id, save_visitor_cookie
+from src.visitor import get_visitor_id, sync_visitor_id
 
 PROFILE_URL = "https://github.com/asadehsan11"
 REPO_URL = f"{PROFILE_URL}/ai-research-assistant"
@@ -132,7 +132,7 @@ def history_page():
                 st.error(row["error"])
 
 
-save_visitor_cookie()
+sync_visitor_id()
 research = st.Page(research_page, title="Research", default=True)
 history = st.Page(history_page, title="History", url_path="history")
 page = st.navigation([research, history], position="hidden")

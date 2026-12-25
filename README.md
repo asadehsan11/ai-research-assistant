@@ -4,7 +4,7 @@
 
 Enter a topic. Three AI agents search the web, check the findings and write a structured report with clickable sources, ready to download as Markdown.
 
-**Live demo:** not deployed yet.
+**Live demo:** https://ai-research-assistant-byasad.streamlit.app/
 
 ![App screenshot](reports/demo.jpg)
 ![A finished report](reports/report.jpg)
@@ -38,7 +38,7 @@ flowchart TD
 
 ## Privacy and safety design
 
-- **Private history:** each browser gets a random ID in a cookie, and the History page shows only that ID's requests. The database stores a hash of the ID.
+- **Private history:** each browser keeps a random ID in its local storage, and the History page shows only that ID's requests. The database stores a hash of the ID.
 - **API key:** read from `.env` or Streamlit Secrets, and removed from error text before it is logged.
 - **Web content is untrusted:** agents are told to ignore instructions found in pages, and raw HTML in reports is not rendered.
 - **Clear errors** for a missing or rejected key, rate limits, an overloaded model and failed searches.
@@ -46,7 +46,7 @@ flowchart TD
 
 ## Results
 
-Six real runs on 26 December 2026, on a local machine, with Gemini's `gemini-flash-lite-latest` and live search. Runs 4 and 6 were made in the app itself; the Gemini model was not logged for run 4.
+Seven real runs on 26 December 2026, the first six on a local machine and the last on the live app, with Gemini's `gemini-flash-lite-latest` and live search. Runs 4, 6 and 7 were made in the app itself; the Gemini model was not logged for runs 4 and 7.
 
 | Run | Topic | Outcome | Time | Sources cited |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ Six real runs on 26 December 2026, on a local machine, with Gemini's `gemini-fla
 | 4 | Heat pumps in cold climates | Report | 21 s | 4 |
 | 5 | Green roofs again, after the fixes below | Report ([sample](reports/sample_report.md)) | 20 s | 4 |
 | 6 | Four-day work weeks again, after the fixes below | Report | 25 s | 5 |
+| 7 | Green roofs, on Streamlit Cloud | Report | 16 s | not counted |
 
 Runs 1, 2, 3 and 5 used 5 to 6 Gemini calls each.
 
@@ -68,7 +69,7 @@ Runs 1, 2, 3 and 5 used 5 to 6 Gemini calls each.
 
 What the runs found: one report turned "without hurting productivity" into "maintaining or increasing productivity", and one website's "request blocked" message was passed to the agents as if it were page text. The prompts now ask for wording no stronger than the source, and very short pages are ignored. Two different topics are too few to say how much this helped.
 
-**Search reliability:** all six runs found sources, but run 2 needed retries. In separate search-only tests just before, several searches in a row found nothing.
+**Search reliability:** all seven runs found sources, but run 2 needed retries. In separate search-only tests just before, several searches in a row found nothing.
 
 The automated tests use a scripted LLM and a fake search. They check the app's logic (agent order, links, logging, private history, error messages), not the quality of the reports.
 
@@ -80,7 +81,7 @@ The automated tests use a scripted LLM and a fake search. They check the app's l
 - Only short extracts of the top two pages per search are read, and PDFs are skipped. The rest are judged from search snippets.
 - Free search engines can block or limit requests, especially from cloud servers. The app tries DuckDuckGo, then Yahoo, then waits and tries both once more. In local testing DuckDuckGo refused every automated request and Yahoo refused some, so searches can fail. Wikipedia's official API is an optional backup.
 - Each report needs several Gemini calls, so free-tier limits can be reached quickly. On a public app, all visitors share one key.
-- History is tied to one browser, not a login. Clearing cookies loses access to it, and anyone using the same browser can see it. The app owner can read the whole log.
+- History is tied to one browser, not a login. Clearing the site's data loses access to it, and anyone using the same browser can see it. The app owner can read the whole log.
 - The log is a local file and is not persistent on free hosting.
 - Leaving the page during a run stops it. It is logged as interrupted.
 

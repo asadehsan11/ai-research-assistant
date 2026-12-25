@@ -9,6 +9,9 @@
 #MainMenu, footer, header {visibility: hidden;}
 .block-container {padding-top: 2rem; max-width: 800px;}
 
+/* Invisible helper that syncs the visitor ID */
+.st-key-visitor_sync {position: absolute; height: 0; overflow: hidden;}
+
 /* Top bar: name on the left, pages on the right, one heavy rule below */
 .st-key-topbar {border-bottom: 3px solid var(--ink); padding-bottom: .5rem; margin-bottom: 2rem;}
 .brand {font-weight: 800; font-size: 1.05rem; color: var(--ink);}
